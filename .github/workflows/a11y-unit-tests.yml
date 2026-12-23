@@ -25,7 +25,7 @@ env:
 jobs:
   a11y-unit-tests:
     name: jest-axe
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     steps:

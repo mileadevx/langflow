@@ -26,7 +26,7 @@ env:
 jobs:
   build-bundles:
     name: Build Langflow Bundles
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         shell: bash
@@ -208,7 +208,7 @@ jobs:
       needs.build-bundles.result == 'success' &&
       needs.build-bundles.outputs.bundles-found == '1' &&
       needs.test-install.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6

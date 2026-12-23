@@ -76,7 +76,7 @@ env:
 jobs:
   validate-inputs:
     name: Validate Inputs
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Validate reusable workflow inputs
         env:
@@ -104,7 +104,7 @@ jobs:
     name: Determine Base Version
     needs: [validate-inputs]
     if: ${{ inputs.release_type == 'base' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version: ${{ steps.version.outputs.version }}
       skipped: ${{ steps.version.outputs.skipped }}
@@ -165,7 +165,7 @@ jobs:
     name: Determine Main Version
     needs: [validate-inputs]
     if: ${{ inputs.release_type != 'base' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version: ${{ steps.version.outputs.version }}
       skipped: ${{ steps.version.outputs.skipped }}
@@ -711,7 +711,7 @@ jobs:
         determine-base-version,
         determine-main-version,
       ]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: ${{ always() && inputs.push_to_registry && (needs.build-base.result == 'success' || needs.build-main.result == 'success' || needs.build-main-backend.result == 'success' || needs.build-main-frontend.result == 'success' || needs.build-main-ep.result == 'success' || needs.build-main-all.result == 'success') }}
     steps:
       - name: Check out the code
