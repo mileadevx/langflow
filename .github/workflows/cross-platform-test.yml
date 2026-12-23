@@ -39,7 +39,7 @@ on:
 jobs:
   build-if-needed:
     name: Build Packages (if no artifacts provided)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: inputs.langflow-version == '' && contains(github.workflow_ref, 'cross-platform-test.yml')
     outputs:
       base-artifact-name: ${{ steps.set-names.outputs.base-artifact-name }}
@@ -909,7 +909,7 @@ jobs:
       inputs.langflow-version == '' &&
       (needs.build-if-needed.result == 'success' || needs.build-if-needed.result == 'skipped') &&
       (inputs.base-artifact-name != '' || needs.build-if-needed.outputs.base-artifact-name != '')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     steps:
@@ -1046,7 +1046,7 @@ jobs:
   test-summary:
     name: Cross-Platform Test Summary
     needs: [build-if-needed, test-installation-stable, test-installation-experimental, test-base-runtime]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: always()
     steps:
       - name: Check test results

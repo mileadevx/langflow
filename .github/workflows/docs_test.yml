@@ -15,7 +15,7 @@ env:
 jobs:
   test-docs-build:
     name: Test Docs Build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Checkout code
@@ -39,7 +39,7 @@ jobs:
 
   test-docs-accessibility:
     name: Docs Accessibility (IBM Equal Access)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Checkout code

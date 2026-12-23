@@ -17,7 +17,7 @@ on:
 jobs:
   bare-names:
     name: Migration table - bare-name uniqueness
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -32,7 +32,7 @@ jobs:
 
   append-only:
     name: Migration table - append-only
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -51,7 +51,7 @@ jobs:
 
   bundle-api-changelog:
     name: BUNDLE_API.md changelog gate
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -70,7 +70,7 @@ jobs:
 
   router-trust:
     name: Router trust - no install/uninstall under /api/v1/extensions
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Trigger on any change to API modules so the guard catches a new
     # router file that mounts /extensions, not just edits to the existing
     # extensions.py.  The guard itself filters down to in-scope files.
@@ -89,7 +89,7 @@ jobs:
 
   freeze-components:
     name: Freeze lfx/components
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     steps:
       - name: Checkout code
@@ -104,7 +104,7 @@ jobs:
 
   env-writes:
     name: No process-global os.environ writes in components
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     steps:
       - name: Checkout code

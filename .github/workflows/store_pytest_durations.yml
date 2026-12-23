@@ -21,7 +21,7 @@ jobs:
   # freshly-measured durations file.
   measure:
     name: Measure durations (group ${{ matrix.group }})
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # The 5 matrix groups run in parallel; this keeps failures visible before
     # the old single-job 6h cancellation cliff.
     timeout-minutes: 150
@@ -79,7 +79,7 @@ jobs:
   merge-and-pr:
     name: Merge durations and open PR
     needs: measure
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     permissions:
       contents: write
@@ -226,7 +226,7 @@ jobs:
     name: Alert on failure
     needs: [measure, merge-and-pr]
     if: always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     steps:
       - name: Send failure notification to Slack

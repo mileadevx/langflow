@@ -42,7 +42,7 @@ env:
 
 jobs:
   validate-inputs:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Validate inputs
         if: inputs.push_to_registry && (inputs.skip_frontend_tests || inputs.skip_backend_tests)
@@ -52,7 +52,7 @@ jobs:
   create-nightly-tag:
     if: github.repository == 'langflow-ai/langflow'
     needs: [validate-inputs]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         shell: bash -ex -o pipefail {0}
@@ -208,7 +208,7 @@ jobs:
     with:
       tests_folder: "tests"
       release: true
-      runs-on: ubuntu-latest
+      runs-on: [self-hosted, linux, x64]
       ref: release-1.12.0
     secrets:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -309,7 +309,7 @@ jobs:
     name: Send Slack Notification
     needs: [frontend-tests-linux, frontend-tests-windows, backend-unit-tests, stress-tests, release-nightly-build, db-migration-validation]
     if: ${{ github.repository == 'langflow-ai/langflow' && !inputs.skip_slack && always() && (needs.release-nightly-build.result == 'failure' || needs.frontend-tests-linux.result == 'failure' || needs.frontend-tests-windows.result == 'failure' || needs.backend-unit-tests.result == 'failure' || needs.stress-tests.result == 'failure' || needs.db-migration-validation.result == 'failure' || needs.release-nightly-build.result == 'success') }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Send failure notification to Slack
         if: ${{ needs.release-nightly-build.result == 'failure' || needs.frontend-tests-linux.result == 'failure' || needs.frontend-tests-windows.result == 'failure' || needs.backend-unit-tests.result == 'failure' || needs.stress-tests.result == 'failure' || needs.db-migration-validation.result == 'failure' }}

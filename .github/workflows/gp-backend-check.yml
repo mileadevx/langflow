@@ -16,7 +16,7 @@ jobs:
     if: |
       github.actor != 'github-actions[bot]' &&
       github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     name: Auto-regenerate locales/en.json on PR branch
     permissions:
       contents: write

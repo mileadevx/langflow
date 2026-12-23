@@ -16,7 +16,7 @@ on:
 jobs:
   model-migration-consistency:
     name: Model/Migration Consistency
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     services:
       postgres:
@@ -60,7 +60,7 @@ jobs:
 
   background-real-service:
     name: Background Execution Real-Service Tests (real Postgres + Redis)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     services:
       postgres:
@@ -113,7 +113,7 @@ jobs:
 
   validate-migration:
     name: Migration Pattern Validation
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Checkout code

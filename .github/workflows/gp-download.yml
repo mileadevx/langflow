@@ -7,7 +7,7 @@ on:
 
 jobs:
   download:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     name: Download translations from Globalization Pipeline
     environment: GP-test
     permissions:
@@ -108,7 +108,7 @@ jobs:
 
   download-backend:
     if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     name: Download backend translations from Globalization Pipeline
     environment: GP-test
     permissions:

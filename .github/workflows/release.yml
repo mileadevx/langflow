@@ -67,7 +67,7 @@ on:
 jobs:
   echo-inputs:
     name: Echo Workflow Inputs
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Echo workflow inputs
         run: |
@@ -85,7 +85,7 @@ jobs:
 
   validate-tag:
     name: Validate Tag Input
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -111,7 +111,7 @@ jobs:
 
   validate-tag-format:
     name: Validate Tag Format and Check for Duplicates
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [validate-tag]
     steps:
       - name: Checkout code
@@ -151,7 +151,7 @@ jobs:
 
   validate-dependencies:
     name: Validate Release Dependencies
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: ${{ inputs.release_package_base || inputs.release_package_main || inputs.release_lfx || inputs.release_sdk || inputs.build_docker_base || inputs.build_docker_main }}
     needs: [validate-tag]
     steps:
@@ -186,7 +186,7 @@ jobs:
   determine-rc-number:
     name: Determine Shared RC Number
     needs: [validate-tag, validate-dependencies]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       rc_number: ${{ steps.rc.outputs.rc_number || steps.stable.outputs.rc_number }}
     steps:
@@ -345,7 +345,7 @@ jobs:
   determine-base-version:
     name: Determine Base Version
     needs: [validate-tag, validate-dependencies, determine-rc-number]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version: ${{ steps.version.outputs.version }}
       skipped: ${{ steps.version.outputs.skipped }}
@@ -398,7 +398,7 @@ jobs:
   determine-main-version:
     name: Determine Main Version
     needs: [validate-tag, validate-dependencies, determine-rc-number]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version: ${{ steps.version.outputs.version }}
       skipped: ${{ steps.version.outputs.skipped }}
@@ -447,7 +447,7 @@ jobs:
   determine-lfx-version:
     name: Determine LFX Version
     needs: [validate-tag, validate-dependencies, determine-rc-number]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version: ${{ steps.version.outputs.version }}
       skipped: ${{ steps.version.outputs.skipped }}
@@ -497,7 +497,7 @@ jobs:
     name: Determine SDK Version
     needs: [validate-tag, validate-dependencies, determine-rc-number]
     if: ${{ inputs.release_sdk || inputs.release_lfx }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version: ${{ steps.version.outputs.version }}
       skipped: ${{ steps.version.outputs.skipped }}
@@ -570,14 +570,14 @@ jobs:
       frontend-tests-folder: "tests"
       release: true
       run-all-tests: true
-      runs-on: ubuntu-latest
+      runs-on: [self-hosted, linux, x64]
     secrets: inherit
 
   build-sdk:
     name: Build langflow-sdk
     needs: [determine-sdk-version]
     if: ${{ needs.determine-sdk-version.outputs.skipped == 'false' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -646,7 +646,7 @@ jobs:
       !cancelled() &&
       needs.determine-lfx-version.result == 'success' &&
       needs.determine-lfx-version.outputs.skipped == 'false'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -760,7 +760,7 @@ jobs:
       needs.determine-base-version.result == 'success' &&
       needs.determine-base-version.outputs.skipped == 'false' &&
       needs.build-lfx.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -887,7 +887,7 @@ jobs:
       needs.determine-main-version.outputs.skipped == 'false' &&
       needs.build-base.result == 'success' &&
       needs.build-lfx.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -1023,7 +1023,7 @@ jobs:
       !cancelled() &&
       inputs.release_bundles &&
       needs.build-lfx.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         shell: bash
@@ -1157,7 +1157,7 @@ jobs:
       needs.ci.result == 'success' &&
       (needs.publish-lfx.result == 'success' || needs.publish-lfx.result == 'skipped')
     needs: [build-base, test-cross-platform, ci, publish-lfx]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Download base artifact
         uses: actions/download-artifact@v7
@@ -1188,7 +1188,7 @@ jobs:
       needs.test-cross-platform.result == 'success' &&
       needs.ci.result == 'success' &&
       (needs.publish-lfx.result == 'success' || needs.publish-lfx.result == 'skipped')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Download bundles artifact
         uses: actions/download-artifact@v7
@@ -1268,7 +1268,7 @@ jobs:
       needs.ci.result == 'success' &&
       (needs.publish-bundles.result == 'success' || needs.publish-bundles.result == 'skipped')
     needs: [build-main, test-cross-platform, publish-base, publish-bundles, ci]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Download main artifact
         uses: actions/download-artifact@v7
@@ -1297,7 +1297,7 @@ jobs:
       needs.build-sdk.result == 'success' &&
       needs.ci.result == 'success' &&
       (needs.test-cross-platform.result == 'success' || needs.test-cross-platform.result == 'skipped')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -1331,7 +1331,7 @@ jobs:
       needs.test-cross-platform.result == 'success' &&
       needs.ci.result == 'success' &&
       (needs.publish-sdk.result == 'success' || needs.publish-sdk.result == 'skipped')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Download LFX artifact
         uses: actions/download-artifact@v7
@@ -1455,7 +1455,7 @@ jobs:
 
   create_release:
     name: Create Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs:
       [determine-main-version, build-main, publish-main, validate-tag-format]
     if: |
